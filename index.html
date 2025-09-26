@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik | Masuk & Dashboard</title>
+    <link rel="stylesheet" href="yy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1>Akademik</h1>
+            <p>Sistem Informasi Sekolah Modern</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Nama Pengguna (admin)" value="admin" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Kata Sandi (12345)" value="12345" required>
+                </div>
+                <div class="error-message" id="loginError"></div>
+                <button type="submit" class="login-btn">Masuk</button>
+            </form>
+            <p class="copyright-login">Copyright &copy; 2025 Naga Kalcer</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container hidden" id="dashboardPage">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Akademik</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active" data-page="beranda"><i class="fas fa-home"></i> Beranda</a></li>
+                    
+                    <li class="dropdown">
+                        <a href="#" class="nav-item dropdown-toggle" id="dataDropdown"><i class="fas fa-database"></i> Data <i class="fas fa-caret-down dropdown-icon"></i></a>
+                        <ul class="dropdown-menu" id="dataMenu">
+                            <li><a href="#" class="nav-item submenu-item active-data" data-page="siswa"><i class="fas fa-user-graduate"></i> Siswa</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="kelas"><i class="fas fa-chalkboard"></i> Kelas</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="mapel"><i class="fas fa-book-open"></i> Mata Pelajaran</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="jurusan"><i class="fas fa-briefcase"></i> Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <div class="logo-text">Akademik</div>
+                </div>
+                <div class="profile-area">
+                    <span class="profile-name">Admin Sekolah</span>
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area" id="contentArea">
+                
+                <div id="berandaPage" class="page-content active-page">
+                    <h2>Beranda</h2>
+                    <p class="subtitle">Selamat datang di Sistem Informasi Akademik. Gunakan pencarian cepat di bawah.</p>
+                    
+                    <div class="search-container card">
+                        <h3>Pencarian Cepat</h3>
+                        <div class="search-input-group">
+                            <input type="text" placeholder="Cari Siswa, Kelas, Mata Pelajaran, atau Jurusan...">
+                            <button class="search-btn"><i class="fas fa-search"></i> Cari</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card" data-page="siswa">
+                            <i class="fas fa-user-graduate"></i>
+                            <h4>Data Siswa</h4>
+                            <p>1500 Total Siswa</p>
+                        </div>
+                        <div class="stat-card" data-page="kelas">
+                            <i class="fas fa-chalkboard"></i>
+                            <h4>Data Kelas</h4>
+                            <p>50 Total Kelas</p>
+                        </div>
+                        <div class="stat-card" data-page="mapel">
+                            <i class="fas fa-book-open"></i>
+                            <h4>Mata Pelajaran</h4>
+                            <p>25 Total Mapel</p>
+                        </div>
+                        <div class="stat-card" data-page="jurusan">
+                            <i class="fas fa-briefcase"></i>
+                            <h4>Data Jurusan</h4>
+                            <p>5 Total Jurusan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="siswaPage" class="page-content hidden-page">
+                    <h2>Data Siswa</h2>
+                    <p class="subtitle">Kelola informasi detail semua siswa di sekolah.</p>
+
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Siswa</h3>
+                            <button class="add-btn"><i class="fas fa-plus"></i> Tambah Siswa</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Jurusan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-label="NIK">1234567890</td><td data-label="Nama Siswa">Budi Santoso</td><td data-label="Jurusan">PPLG</td><td data-label="Aksi">...</td></tr>
+                                <tr><td data-label="NIK">0987654321</td><td data-label="Nama Siswa">Citra Dewi</td><td data-label="Jurusan">BCF</td><td data-label="Aksi">...</td></tr>
+                                <tr><td data-label="NIK">1122334455</td><td data-label="Nama Siswa">Deni Firmansyah</td><td data-label="Jurusan">TO</td><td data-label="Aksi">...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="kelasPage" class="page-content hidden-page">
+                    <h2>Data Kelas</h2>
+                    <p class="subtitle">Halaman untuk mengelola data kelas dan wali kelas.</p>
+                     <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Kelas</h3>
+                            <button class="add-btn"><i class="fas fa-plus"></i> Tambah Kelas</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>Nama Kelas</th><th>Wali Kelas</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-label="Nama Kelas">XII PPLG 1</td><td data-label="Wali Kelas">Ibu Rina</td></tr>
+                                <tr><td data-label="Nama Kelas">XI BCF 2</td><td data-label="Wali Kelas">Bapak Andi</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="mapelPage" class="page-content hidden-page">
+                    <h2>Mata Pelajaran</h2>
+                    <p class="subtitle">Halaman untuk mengelola daftar mata pelajaran.</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Mata Pelajaran</h3>
+                            <button class="add-btn"><i class="fas fa-plus"></i> Tambah Mapel</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>Kode Mapel</th><th>Nama Mata Pelajaran</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-label="Kode Mapel">MTK01</td><td data-label="Nama Mata Pelajaran">Matematika</td></tr>
+                                <tr><td data-label="Kode Mapel">BING02</td><td data-label="Nama Mata Pelajaran">Bahasa Inggris</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="jurusanPage" class="page-content hidden-page">
+                    <h2>Data Jurusan</h2>
+                    <p class="subtitle">Halaman untuk mengelola daftar Jurusan (PPLG, BCF, TO, TPFL, ANIMASI).</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Jurusan</h3>
+                            <button class="add-btn"><i class="fas fa-plus"></i> Tambah Jurusan</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>Kode</th><th>Nama Jurusan</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-label="Kode">PPLG</td><td data-label="Nama Jurusan">Pengembangan Perangkat Lunak & GIM</td></tr>
+                                <tr><td data-label="Kode">BCF</td><td data-label="Nama Jurusan">Bisnis Daring dan Pemasaran</td></tr>
+                                <tr><td data-label="Kode">TO</td><td data-label="Nama Jurusan">Teknik Otomotif</td></tr>
+                                <tr><td data-label="Kode">TPFL</td><td data-label="Nama Jurusan">Teknik Pengelasan dan Fabrikasi Logam</td></tr>
+                                <tr><td data-label="Kode">ANIMASI</td><td data-label="Nama Jurusan">Animasi</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>Copyright &copy; 2025 <strong>Naga Kalcer</strong>. Semua Hak Dilindungi.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const VALID_USERNAME = 'admin';
+        const VALID_PASSWORD = '12345'; // Kata sandi yang benar
+
+        // Login form: guard dan normalisasi input untuk mengurangi kegagalan karena spasi/kapitalisasi
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const usernameEl = document.getElementById('username');
+                const passwordEl = document.getElementById('password');
+                const errorElement = document.getElementById('loginError');
+
+                const username = usernameEl ? (usernameEl.value || '') : '';
+                const password = passwordEl ? (passwordEl.value || '') : '';
+
+                const normalizedInput = username.trim().toLowerCase();
+                const normalizedValid = VALID_USERNAME.trim().toLowerCase();
+
+                if (normalizedInput === normalizedValid && password === VALID_PASSWORD) {
+                    // Login Sukses
+                    if (errorElement) errorElement.textContent = '';
+                    const loginPage = document.getElementById('loginPage');
+                    const dashboardPage = document.getElementById('dashboardPage');
+                    if (loginPage) loginPage.classList.add('fade-out');
+                    setTimeout(() => {
+                        if (loginPage) loginPage.style.display = 'none';
+                        if (dashboardPage) {
+                            dashboardPage.classList.remove('hidden');
+                            dashboardPage.classList.add('fade-in');
+                        }
+                    }, 500);
+                } else {
+                    if (errorElement) errorElement.textContent = 'Nama pengguna atau kata sandi salah. Coba lagi.';
+                }
+            });
+        }
+
+        // Toggle Dropdown Data dengan guard
+        const dataDropdownEl = document.getElementById('dataDropdown');
+        if (dataDropdownEl) {
+            dataDropdownEl.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dataMenu = document.getElementById('dataMenu');
+                if (dataMenu) dataMenu.classList.toggle('open');
+                const icon = this.querySelector('.dropdown-icon');
+                if (icon) icon.classList.toggle('rotate');
+            });
+        }
+
+        // Toggle Sidebar dengan guard
+        const menuToggleEl = document.getElementById('menuToggle');
+        if (menuToggleEl) {
+            menuToggleEl.addEventListener('click', function() {
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar) sidebar.classList.toggle('collapsed');
+                const main = document.querySelector('.main-content');
+                if (main) main.classList.toggle('expanded');
+            });
+    }
+
+    // Fungsi untuk Navigasi Konten
+        function navigateTo(pageId) {
+            // Hapus status aktif dari semua link
+            document.querySelectorAll('.nav-item').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.submenu-item').forEach(link => link.classList.remove('active-data'));
+            document.getElementById('dataDropdown').classList.remove('active');
+
+            // Sembunyikan semua konten dan hapus class aktif
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden-page');
+                page.classList.remove('active-page');
+            });
+
+            // Tampilkan konten yang diminta
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden-page');
+                targetPage.classList.add('active-page');
+            }
+        }
+        
+        // Logika saat link navigasi diklik
+        document.querySelectorAll('.sidebar-nav a, .stat-card').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+
+                if (page) {
+                    navigateTo(page);
+
+                    // Atur class aktif pada link yang diklik
+                    if (this.classList.contains('submenu-item')) {
+                        document.getElementById('dataDropdown').classList.add('active'); // Aktifkan Data induk
+                        this.classList.add('active-data'); // Aktifkan submenu
+                    } else if (this.classList.contains('nav-item')) {
+                        this.classList.add('active'); // Aktifkan Beranda
+                        // Tutup dropdown jika klik Beranda
+                        document.getElementById('dataMenu').classList.remove('open');
+                        document.getElementById('dataDropdown').querySelector('.dropdown-icon').classList.remove('rotate');
+                    }
+                    // Untuk stat-card di Beranda, tidak ada class aktif di sidebar yang perlu diubah
+                }
+            });
+        });
+
+        // Default: aktifkan Beranda saat pertama kali load dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+             // Pastikan Beranda aktif secara visual saat dashboard muncul
+             document.querySelector('.nav-item[data-page="beranda"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>
